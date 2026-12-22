@@ -12,10 +12,11 @@ FROM debian:13-slim
 # curl — запросы к HTTP-серверам из оболочки.
 # python3 — разбор и проверка файлов конфигурации; python3-pip — pip: поставить Python-пакет,
 # которого нет в образе, в домашний каталог агента (с флагом --break-system-packages).
+# python3-yaml — модуль yaml: команда проверки из CONTEXT.md разбирает YAML-файлы репозитория.
 # ca-certificates — корневые сертификаты: без них git, curl и pip не проверяют HTTPS-серверы.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        git python3 ca-certificates procps curl python3-pip \
+        git python3 ca-certificates procps curl python3-pip python3-yaml \
     && rm -rf /var/lib/apt/lists/*
 # Репозиторий подключается сюда — команды агента начинаются в нем.
 WORKDIR /workspace
